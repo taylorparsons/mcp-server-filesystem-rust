@@ -15,9 +15,10 @@ DONE
 - [2026-06-18 10:11] T-001 completed: created `docs/TRACEABILITY.md`, `docs/PRD.md`, and the current feature spec/tasks for Git and GitHub bootstrap. (Skills: athena, github, using-superpowers)
 - [2026-06-18 10:11] T-002 completed: added root `.gitignore` and MIT `LICENSE` for clean initial version control state. (Skills: athena)
 - [2026-06-18 10:12] T-003 completed: initialized Git on `main` and created root commit `cbf820b`. (Skills: athena, github)
+- [2026-06-18 13:31] T-004 completed: created the private GitHub repo, set `origin` to `https://github.com/taylorparsons/mcp-server-filesystem-rust.git`, and pushed `main`. (Skills: athena, github)
 
 IN PROGRESS
-- T-004: Create the private remote repository, connect `origin`, and push `main`. (Skills: athena, github)
+- None.
 
 NEXT
 - None.
@@ -29,5 +30,7 @@ NOTES
 - Commands run: `cargo build --release` -> passed after running with network access to download crates; release build completed successfully.
 - Commands run: `git status --short --ignored` -> confirmed `target/` and `.DS_Store` are ignored while source/docs remain trackable.
 - Commands run: `git commit` -> created root commit `cbf820b` with source, docs, license, and ignore rules.
+- Commands run: `gh repo create taylorparsons/mcp-server-filesystem-rust --private --source=/Volumes/T9/code/mcp-server-filesystem-rust --remote=origin --push` -> created the private repo, added `origin`, and pushed `main`.
+- Commands run: `gh repo view taylorparsons/mcp-server-filesystem-rust --json ...` -> confirmed `isPrivate=true`, `defaultBranchRef.name=main`, and URL `https://github.com/taylorparsons/mcp-server-filesystem-rust`.
 - Decisions: Use a private empty GitHub repository plus a pushed local initial commit so the local README/docs remain canonical from the first commit.
-- Risks / open questions: None currently; proceed with remote creation and push.
+- Risks / open questions: None.

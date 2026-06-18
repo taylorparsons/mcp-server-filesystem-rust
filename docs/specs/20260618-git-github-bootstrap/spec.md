@@ -1,6 +1,6 @@
 # Feature Spec: 20260618-git-github-bootstrap
 
-Status: Active
+Status: Done
 Created: 2026-06-18 10:10 PDT
 Inputs: CR-20260618-1010, CR-20260618-1329
 Decisions: D-20260618-1010, D-20260618-1011, D-20260618-1012, D-20260618-1329
