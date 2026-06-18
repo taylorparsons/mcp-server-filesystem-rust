@@ -1,0 +1,31 @@
+Session: 2026-06-18 10:10
+Agent: Codex CLI
+Model: GPT-5
+Skills: athena, github, using-superpowers
+Feature: 20260618-git-github-bootstrap
+Input: CR-20260618-1010
+Decisions: D-20260618-1010, D-20260618-1011
+Spec: docs/specs/20260618-git-github-bootstrap/spec.md
+Tasks: docs/specs/20260618-git-github-bootstrap/tasks.md
+Goal: Initialize Git for this repo, add MIT licensing and ignore rules, and publish it to a private GitHub repository.
+
+DONE
+- [2026-02-24 00:00] Reusability review completed: single-purpose server, with portable MCP protocol plumbing identified. (Skills: athena)
+- [2026-02-24 00:00] Scaffolded `/Volumes/T9/code/mcp-server-template-rust/` as the reusable starter project. (Skills: athena)
+- [2026-06-18 10:11] T-001 completed: created `docs/TRACEABILITY.md`, `docs/PRD.md`, and the current feature spec/tasks for Git and GitHub bootstrap. (Skills: athena, github, using-superpowers)
+- [2026-06-18 10:11] T-002 completed: added root `.gitignore` and MIT `LICENSE` for clean initial version control state. (Skills: athena)
+
+IN PROGRESS
+- T-003: Initialize Git locally, create the initial commit, and connect `origin` to the GitHub repository. (Skills: athena, github)
+
+NEXT
+- Re-authenticate GitHub CLI or use an approved browser fallback so the private remote can be created and pushed.
+
+NOTES
+- Commands run: `gh auth status` -> failed because the active GitHub token is invalid; GitHub remote creation may require re-authentication or a browser-based fallback.
+- Commands run: repo inspection -> confirmed `docs/TRACEABILITY.md`, `docs/PRD.md`, and current feature spec/tasks were missing before this session.
+- Commands run: `git init -b main` -> initialized `/Volumes/T9/code/mcp-server-filesystem-rust/.git/`.
+- Commands run: `cargo build --release` -> passed after running with network access to download crates; release build completed successfully.
+- Commands run: `git status --short --ignored` -> confirmed `target/` and `.DS_Store` are ignored while source/docs remain trackable.
+- Decisions: Use a private empty GitHub repository plus a pushed local initial commit so the local README/docs remain canonical from the first commit.
+- Risks / open questions: GitHub CLI auth is currently invalid, so remote creation may block after local Git bootstrap is complete.
