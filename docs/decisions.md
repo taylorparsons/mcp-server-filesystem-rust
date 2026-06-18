@@ -33,3 +33,12 @@
 **Decision:** Add the MIT license and `.gitignore` locally, create the GitHub repository empty, and push the initial local commit
 **Rationale:** The repo already has local source, docs, and README content. Creating the license on GitHub would introduce an extra remote-side bootstrap commit and force an avoidable sync step back into the local checkout.
 **Impact:** The initial commit will include `LICENSE`, `.gitignore`, existing project files, and ATHENA docs while excluding build artifacts such as `target/` and `.DS_Store`.
+
+---
+
+## D-20260618-1012
+**Date:** 2026-06-18
+**Request:** CR-20260618-1010
+**Decision:** Split the original combined publish task after the local initial commit because GitHub authentication is external-state dependent
+**Rationale:** Local bootstrap is complete and verifiable, but private repository creation cannot succeed until `gh` is re-authenticated or the user approves a browser-based fallback. Recording the auth dependency as a distinct follow-up keeps the audit trail truthful.
+**Impact:** Treat local Git initialization and the initial commit as done, and leave GitHub remote creation plus push as the remaining external follow-up.
