@@ -1,0 +1,43 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: ["--maxkb=1000"]
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: mixed-line-ending
+
+  - repo: local
+    hooks:
+      - id: scan-secrets
+        name: Scan for secrets
+        entry: python3 scripts/security/scan_for_secrets.py --staged
+        language: system
+        pass_filenames: false
+      - id: audit-repository-security
+        name: Quick repository security audit
+        entry: python3 scripts/security/audit_repository_security.py --quick --path .
+        language: system
+        pass_filenames: false
+      - id: check-absolute-paths
+        name: Check staged diffs for absolute paths
+        entry: bash -c 'git diff --cached | grep -qE "/Users/|/home/" && echo "Found absolute paths in staged diff" && exit 1 || exit 0'
+        language: system
+        pass_filenames: false
+      - id: check-build-artifacts
+        name: Check staged files for build artifacts
+        entry: bash -c 'git diff --cached --name-only | grep -qE "__pycache__/|\\.pyc$|\\.DS_Store$|^target/" && echo "Found ignored build artifacts in staged files" && exit 1 || exit 0'
+        language: system
+        pass_filenames: false
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.4.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert]

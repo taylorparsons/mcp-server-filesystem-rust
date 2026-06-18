@@ -51,3 +51,30 @@
 **Decision:** Resume T-004 using the refreshed `gh` CLI session and keep the repo creation flow as a private empty remote plus pushed local `main`
 **Rationale:** `gh auth status` now confirms a valid logged-in `taylorparsons` session with `repo` scope, so the earlier blocker is resolved and the original low-friction publish plan is now executable.
 **Impact:** Proceed with `gh repo create`, then add `origin` if needed and push the existing local commit history.
+
+---
+
+## D-20260618-1342
+**Date:** 2026-06-18
+**Request:** CR-20260618-1342
+**Decision:** Track the skill application as feature `20260618-git-workflow-hardening`
+**Rationale:** The prior Git bootstrap feature is complete. This is a new repo-hardening slice focused on durable workflow automation and security files.
+**Impact:** Create a dedicated PRD/spec/tasks trail for security policy, pre-commit, CI security scanning, and audit cleanup.
+
+---
+
+## D-20260618-1343
+**Date:** 2026-06-18
+**Request:** CR-20260618-1342
+**Decision:** Apply the skill in a repo-contained way by vendoring the security scripts locally and adapting the templates for a Rust project
+**Rationale:** The skill templates point at external skill paths and generic Python/JavaScript workflows. Keeping scripts and workflow references inside the repo makes the setup portable and executable for any fresh clone.
+**Impact:** Add `scripts/security/`, `.pre-commit-config.yaml`, `.github/workflows/security.yml`, and `SECURITY.md`; adapt the workflow to Rust and the hooks to local script paths.
+
+---
+
+## D-20260618-1344
+**Date:** 2026-06-18
+**Request:** CR-20260618-1342
+**Decision:** Exclude ATHENA trace files from the vendored absolute-path audit and suppress regex-literal false positives in the vendored secret scanner
+**Rationale:** The repo keeps append-only request and progress logs that intentionally preserve user commands and local paths. Those traces are not runtime configuration. The secret scanner also matched its own regex patterns as database credentials, which is a tooling false positive rather than a real leak.
+**Impact:** Keep the audit focused on runtime source and user-facing files such as `README.md`, while allowing ATHENA traceability to stay intact.

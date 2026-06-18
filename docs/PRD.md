@@ -7,9 +7,11 @@
 - Reusability review completed: the project is a single-purpose filesystem server with a smaller reusable MCP protocol layer. (Sources: CR-20260224-0001; D-20260224-0001)
 - A separate `mcp-server-template-rust` starter project was created as the reusable template output of that review. (Sources: CR-20260224-0002; D-20260224-0002)
 - Version control bootstrap completed: the project now lives in local Git and is published as a private GitHub repository at `https://github.com/taylorparsons/mcp-server-filesystem-rust` with `main` tracking `origin/main`. (Sources: CR-20260618-1010, CR-20260618-1329; D-20260618-1010, D-20260618-1011, D-20260618-1329)
+- Git workflow hardening completed: the repo now includes local security scripts in `scripts/security/`, a repo-specific `SECURITY.md`, `.pre-commit-config.yaml`, `.github/workflows/security.yml`, `CODEOWNERS`, and `.github/dependabot.yml`, and the repo-controlled audit checks pass. (Sources: CR-20260618-1342; D-20260618-1342, D-20260618-1343, D-20260618-1344)
 
 ## Active Feature
 - None.
 
 ## Verification
 - Repository bootstrap is complete: the local checkout tracks `origin/main`, the remote is private, and the remote URL is `https://github.com/taylorparsons/mcp-server-filesystem-rust`. (Sources: CR-20260618-1010, CR-20260618-1329; D-20260618-1011, D-20260618-1329)
+- Git workflow hardening is complete: the vendored quick audit passes with zero findings, the full audit has only manual follow-up recommendations for branch protection and GPG signing, the secret scan reports no secrets, and `cargo build --release` succeeds. (Sources: CR-20260618-1342; D-20260618-1343, D-20260618-1344)

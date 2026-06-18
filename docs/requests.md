@@ -29,3 +29,11 @@
 **Source:** User (Taylor Parsons)
 **Verbatim:** "try again I was told that it was authorized" plus successful `gh auth login -h github.com` output confirming login as `taylorparsons`
 **Context:** Resume the blocked publish step now that GitHub CLI authentication has succeeded. One-time device code was omitted from this log.
+
+---
+
+## CR-20260618-1342
+**Date:** 2026-06-18
+**Source:** User (Taylor Parsons)
+**Verbatim:** "apply $git-workflow-automation to /Volumes/T9/code/mcp-server-filesystem-rust"
+**Context:** Apply the Git workflow automation skill to harden the repository itself with durable, repo-contained security and workflow guardrails.

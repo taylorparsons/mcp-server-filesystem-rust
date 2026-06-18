@@ -25,45 +25,32 @@ cargo build --release
 
 ## Run
 
-Pass allowed directories as positional arguments, matching the existing `npx` command shape:
+Pass allowed directories as positional arguments:
 
 ```bash
 ./target/release/mcp-server-filesystem-rust \
-  /Volumes/T9/code \
-  /Users/taylorparsons/.codex/skills \
-  /Users/taylorparsons/Downloads \
-  /Users/taylorparsons/Documents/taylor_resumes \
-  /Users/taylorparsons/.codex/superpowers \
-  /Volumes/T9/awesome_interview \
-  /Volumes/T9/mb_planning
+  /absolute/path/to/workspace \
+  /absolute/path/to/another/allowed/root
 ```
+
+Use only the roots you actually want this server to access.
 
 ## Migration from Node package
 
-Current command:
+Current command pattern:
 
 ```bash
 npx -y @modelcontextprotocol/server-filesystem \
-  /Volumes/T9/code \
-  /Users/taylorparsons/.codex/skills \
-  /Users/taylorparsons/Downloads \
-  /Users/taylorparsons/Documents/taylor_resumes \
-  /Users/taylorparsons/.codex/superpowers \
-  /Volumes/T9/awesome_interview \
-  /Volumes/T9/mb_planning
+  /absolute/path/to/workspace \
+  /absolute/path/to/another/allowed/root
 ```
 
 Rust replacement command:
 
 ```bash
 ./target/release/mcp-server-filesystem-rust \
-  /Volumes/T9/code \
-  /Users/taylorparsons/.codex/skills \
-  /Users/taylorparsons/Downloads \
-  /Users/taylorparsons/Documents/taylor_resumes \
-  /Users/taylorparsons/.codex/superpowers \
-  /Volumes/T9/awesome_interview \
-  /Volumes/T9/mb_planning
+  /absolute/path/to/workspace \
+  /absolute/path/to/another/allowed/root
 ```
 
 ## Notes
@@ -71,3 +58,4 @@ Rust replacement command:
 - The server accepts both newline-delimited JSON-RPC and `Content-Length` framed JSON-RPC over stdio.
 - Paths are validated against the configured allowed roots.
 - `read_file` is kept as a compatibility alias for `read_text_file`.
+- Repo-local security automation lives in `scripts/security/`, `.pre-commit-config.yaml`, and `.github/workflows/security.yml`.

@@ -1,13 +1,13 @@
-Session: 2026-06-18 13:29
+Session: 2026-06-18 13:42
 Agent: Codex CLI
 Model: GPT-5
-Skills: athena, github, using-superpowers
-Feature: 20260618-git-github-bootstrap
-Input: CR-20260618-1329
-Decisions: D-20260618-1010, D-20260618-1011, D-20260618-1012, D-20260618-1329
-Spec: docs/specs/20260618-git-github-bootstrap/spec.md
-Tasks: docs/specs/20260618-git-github-bootstrap/tasks.md
-Goal: Initialize Git for this repo, add MIT licensing and ignore rules, and publish it to a private GitHub repository.
+Skills: athena, git-workflow-automation
+Feature: 20260618-git-workflow-hardening
+Input: CR-20260618-1342
+Decisions: D-20260618-1342, D-20260618-1343, D-20260618-1344
+Spec: docs/specs/20260618-git-workflow-hardening/spec.md
+Tasks: docs/specs/20260618-git-workflow-hardening/tasks.md
+Goal: Apply repo-contained Git workflow and security hardening to this repository.
 
 DONE
 - [2026-02-24 00:00] Reusability review completed: single-purpose server, with portable MCP protocol plumbing identified. (Skills: athena)
@@ -16,6 +16,9 @@ DONE
 - [2026-06-18 10:11] T-002 completed: added root `.gitignore` and MIT `LICENSE` for clean initial version control state. (Skills: athena)
 - [2026-06-18 10:12] T-003 completed: initialized Git on `main` and created root commit `cbf820b`. (Skills: athena, github)
 - [2026-06-18 13:31] T-004 completed: created the private GitHub repo, set `origin` to `https://github.com/taylorparsons/mcp-server-filesystem-rust.git`, and pushed `main`. (Skills: athena, github)
+- [2026-06-18 13:42] T-001 completed: captured the hardening request, defined feature `20260618-git-workflow-hardening`, and baselined the repo against the skill audit. (Skills: athena, git-workflow-automation)
+- [2026-06-18 13:42] T-002 completed: added repo-contained security tooling and policy files adapted for this Rust project. (Skills: athena, git-workflow-automation)
+- [2026-06-18 13:42] T-003 completed: removed or suppressed current audit false positives and re-verified with the vendored audit, secret scan, and Rust build. (Skills: athena, git-workflow-automation)
 
 IN PROGRESS
 - None.
@@ -24,6 +27,9 @@ NEXT
 - None.
 
 NOTES
+- Commands run: `python3 /Users/taylorparsons/.agents/skills/git-workflow-automation/scripts/audit_repository_security.py --quick --path /Volumes/T9/code/mcp-server-filesystem-rust` -> found one high issue (`README.md` absolute paths) and medium `.gitignore` gaps for `.env`, `__pycache__`, and `*.pyc`.
+- Commands run: `python3 /Users/taylorparsons/.agents/skills/git-workflow-automation/scripts/scan_for_secrets.py --path /Volumes/T9/code/mcp-server-filesystem-rust` -> no secrets detected.
+- Commands run: `cargo build --release` -> passed before hardening changes; current code still builds.
 - Commands run: `gh auth status` -> now succeeds; `taylorparsons` is logged in with `repo` scope via keyring-backed auth.
 - Commands run: repo inspection -> confirmed `docs/TRACEABILITY.md`, `docs/PRD.md`, and current feature spec/tasks were missing before this session.
 - Commands run: `git init -b main` -> initialized `/Volumes/T9/code/mcp-server-filesystem-rust/.git/`.
@@ -32,5 +38,9 @@ NOTES
 - Commands run: `git commit` -> created root commit `cbf820b` with source, docs, license, and ignore rules.
 - Commands run: `gh repo create taylorparsons/mcp-server-filesystem-rust --private --source=/Volumes/T9/code/mcp-server-filesystem-rust --remote=origin --push` -> created the private repo, added `origin`, and pushed `main`.
 - Commands run: `gh repo view taylorparsons/mcp-server-filesystem-rust --json ...` -> confirmed `isPrivate=true`, `defaultBranchRef.name=main`, and URL `https://github.com/taylorparsons/mcp-server-filesystem-rust`.
-- Decisions: Use a private empty GitHub repository plus a pushed local initial commit so the local README/docs remain canonical from the first commit.
-- Risks / open questions: None.
+- Commands run: `python3 scripts/security/audit_repository_security.py --quick --path .` -> passes with zero findings.
+- Commands run: `python3 scripts/security/audit_repository_security.py --path .` -> no critical or high findings; residual recommendations are GitHub branch protection and local GPG commit signing.
+- Commands run: `python3 scripts/security/scan_for_secrets.py --all --path .` -> no secrets detected.
+- Commands run: `cargo build --release` -> passes after hardening changes.
+- Decisions: Apply the git workflow skill in a repo-contained way so hooks and CI continue to work without an external skill checkout, and tune the vendored scanners to avoid ATHENA-log and regex-literal false positives.
+- Risks / open questions: Manual follow-up remains outside the repo for GitHub branch protection and optional local GPG commit signing.
