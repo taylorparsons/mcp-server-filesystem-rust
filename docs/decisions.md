@@ -87,3 +87,12 @@
 **Decision:** Write the report to `docs/reports/git-workflow-automation-report-20260618.md`
 **Rationale:** The user asked for a report, and this location keeps the artifact inside the repo, easy to review, and separate from append-only ATHENA logs.
 **Impact:** The report can summarize both the successful hardening work and the current remaining issues without changing runtime behavior.
+
+---
+
+## D-20260618-1427
+**Date:** 2026-06-18
+**Request:** CR-20260618-1427
+**Decision:** Document client setup in the README with one section covering Claude Code, Codex, and GitHub Copilot
+**Rationale:** These instructions belong in the primary entrypoint doc because they are part of basic adoption, and a single section keeps the examples easy to compare.
+**Impact:** Add portable configuration examples with placeholders instead of machine-specific paths.

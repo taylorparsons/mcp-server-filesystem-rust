@@ -1,13 +1,13 @@
-Session: 2026-06-18 14:21
+Session: 2026-06-18 14:27
 Agent: Codex CLI
 Model: GPT-5
-Skills: athena, git-workflow-automation
-Feature: 20260618-git-workflow-report
-Input: CR-20260618-1421
-Decisions: D-20260618-1421
-Spec: docs/specs/20260618-git-workflow-report/spec.md
-Tasks: docs/specs/20260618-git-workflow-report/tasks.md
-Goal: Produce a durable report of the repository's current git-workflow-automation state.
+Skills: athena, markdown-authoring
+Feature: 20260618-agent-client-usage-docs
+Input: CR-20260618-1427
+Decisions: D-20260618-1427
+Spec: docs/specs/20260618-agent-client-usage-docs/spec.md
+Tasks: docs/specs/20260618-agent-client-usage-docs/tasks.md
+Goal: Add clear README instructions for using this MCP server with Claude Code, Codex, and GitHub Copilot.
 
 DONE
 - [2026-02-24 00:00] Reusability review completed: single-purpose server, with portable MCP protocol plumbing identified. (Skills: athena)
@@ -19,6 +19,7 @@ DONE
 - [2026-06-18 13:42] T-001 completed: captured the hardening request, defined feature `20260618-git-workflow-hardening`, and baselined the repo against the skill audit. (Skills: athena, git-workflow-automation)
 - [2026-06-18 13:42] T-002 completed: added repo-contained security tooling and policy files adapted for this Rust project. (Skills: athena, git-workflow-automation)
 - [2026-06-18 13:42] T-003 completed: removed or suppressed current audit false positives and re-verified with the vendored audit, secret scan, and Rust build. (Skills: athena, git-workflow-automation)
+- [2026-06-18 14:27] T-001 completed: added portable README setup instructions for Claude Code, Codex, and GitHub Copilot. (Skills: athena, markdown-authoring)
 
 IN PROGRESS
 - None.
@@ -27,6 +28,8 @@ NEXT
 - None.
 
 NOTES
+- Commands run: official docs lookup -> confirmed current patterns are Claude Code project `.mcp.json`, Codex `config.toml` or `codex mcp add`, and GitHub Copilot `copilot mcp add` or `/mcp add`.
+- Commands run: README review -> verified the new AI client section uses placeholder paths instead of machine-specific local paths.
 - Commands run: `git status --short --branch` -> `main` is ahead of `origin/main` by one local commit (`5ffead1`).
 - Commands run: `python3 scripts/security/audit_repository_security.py --quick --path /Volumes/T9/code/mcp-server-filesystem-rust` -> now reports critical and high findings because the vendored audit scans git history and its own script content, not just repo runtime files.
 - Commands run: `python3 scripts/security/audit_repository_security.py --path /Volumes/T9/code/mcp-server-filesystem-rust` -> current report inputs include git-history false positives and self-scanner false positives that should be documented as remaining issues.

@@ -53,6 +53,84 @@ Rust replacement command:
   /absolute/path/to/another/allowed/root
 ```
 
+## Use With AI Clients
+
+Build the server first:
+
+```bash
+cargo build --release
+```
+
+In the examples below, replace:
+
+- `/absolute/path/to/mcp-server-filesystem-rust/target/release/mcp-server-filesystem-rust` with the path to your built binary
+- `/absolute/path/to/workspace` and `/absolute/path/to/another/allowed/root` with the directories you want the server to expose
+
+### Claude Code
+
+Claude Code supports project-scoped MCP servers through a `.mcp.json` file in the repo root.
+
+```json
+{
+  "mcpServers": {
+    "filesystem-rust": {
+      "command": "/absolute/path/to/mcp-server-filesystem-rust/target/release/mcp-server-filesystem-rust",
+      "args": [
+        "/absolute/path/to/workspace",
+        "/absolute/path/to/another/allowed/root"
+      ]
+    }
+  }
+}
+```
+
+You can also add the server from the CLI:
+
+```bash
+claude mcp add --scope project filesystem-rust -- \
+  /absolute/path/to/mcp-server-filesystem-rust/target/release/mcp-server-filesystem-rust \
+  /absolute/path/to/workspace \
+  /absolute/path/to/another/allowed/root
+```
+
+After adding it, open Claude Code in the target project and use `/mcp` to confirm the server is connected.
+
+### Codex
+
+Codex supports stdio MCP servers through `~/.codex/config.toml` or project-scoped `.codex/config.toml`.
+
+```toml
+[mcp_servers.filesystem-rust]
+command = "/absolute/path/to/mcp-server-filesystem-rust/target/release/mcp-server-filesystem-rust"
+args = ["/absolute/path/to/workspace", "/absolute/path/to/another/allowed/root"]
+```
+
+You can also add it with the CLI:
+
+```bash
+codex mcp add filesystem-rust -- \
+  /absolute/path/to/mcp-server-filesystem-rust/target/release/mcp-server-filesystem-rust \
+  /absolute/path/to/workspace \
+  /absolute/path/to/another/allowed/root
+```
+
+Then run `codex mcp list` or use `/mcp` in the Codex TUI to verify it is active.
+
+### GitHub Copilot
+
+GitHub Copilot CLI can add local stdio MCP servers with `copilot mcp add`.
+
+```bash
+copilot mcp add filesystem-rust -- \
+  /absolute/path/to/mcp-server-filesystem-rust/target/release/mcp-server-filesystem-rust \
+  /absolute/path/to/workspace \
+  /absolute/path/to/another/allowed/root
+```
+
+In interactive mode, you can also use `/mcp add`, choose `STDIO`, and enter the same command and roots there.
+
+If you are using Copilot in an IDE that supports MCP configuration, prefer a local or stdio server entry and reuse the same binary path and allowed roots.
+
 ## Notes
 
 - The server accepts both newline-delimited JSON-RPC and `Content-Length` framed JSON-RPC over stdio.

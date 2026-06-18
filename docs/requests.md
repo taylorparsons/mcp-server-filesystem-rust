@@ -45,3 +45,11 @@
 **Source:** User (Taylor Parsons)
 **Verbatim:** "create a report"
 **Context:** Produce a durable report summarizing the current git-workflow-automation state of `mcp-server-filesystem-rust`, including current audit outputs and remaining follow-up items.
+
+---
+
+## CR-20260618-1427
+**Date:** 2026-06-18
+**Source:** User (Taylor Parsons)
+**Verbatim:** "can you add instructions for how people can use with claude, codex and copilot?"
+**Context:** Add end-user documentation showing how to configure this stdio MCP server in Claude Code, Codex, and GitHub Copilot using current official client patterns.
