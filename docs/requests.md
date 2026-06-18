@@ -21,3 +21,11 @@
 **Source:** User (Taylor Parsons)
 **Verbatim:** "git init /Volumes/T9/code/mcp-server-filesystem-rust and create a private remote project on https://github.com/taylorparsons/ with an MIT liscense"
 **Context:** Bootstrap version control for the standalone filesystem MCP server and publish it as a private GitHub repository under `taylorparsons`.
+
+---
+
+## CR-20260618-1329
+**Date:** 2026-06-18
+**Source:** User (Taylor Parsons)
+**Verbatim:** "try again I was told that it was authorized" plus successful `gh auth login -h github.com` output confirming login as `taylorparsons`
+**Context:** Resume the blocked publish step now that GitHub CLI authentication has succeeded. One-time device code was omitted from this log.

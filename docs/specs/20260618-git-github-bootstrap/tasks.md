@@ -3,10 +3,10 @@
 Spec: docs/specs/20260618-git-github-bootstrap/spec.md
 
 ## NEXT
-- T-004: Re-authenticate GitHub access, create the private remote repository, connect `origin`, and push `main`. (Implements: FR-005)
+- None.
 
 ## IN PROGRESS
-- None.
+- T-004: Create the private remote repository, connect `origin`, and push `main`. (Implements: FR-005)
 
 ## DONE
 - [2026-06-18 10:11] T-001: Create missing ATHENA audit files and define the Git/GitHub bootstrap scope. (Implements: FR-001, FR-002, FR-005)

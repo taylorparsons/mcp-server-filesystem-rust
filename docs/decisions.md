@@ -42,3 +42,12 @@
 **Decision:** Split the original combined publish task after the local initial commit because GitHub authentication is external-state dependent
 **Rationale:** Local bootstrap is complete and verifiable, but private repository creation cannot succeed until `gh` is re-authenticated or the user approves a browser-based fallback. Recording the auth dependency as a distinct follow-up keeps the audit trail truthful.
 **Impact:** Treat local Git initialization and the initial commit as done, and leave GitHub remote creation plus push as the remaining external follow-up.
+
+---
+
+## D-20260618-1329
+**Date:** 2026-06-18
+**Request:** CR-20260618-1329
+**Decision:** Resume T-004 using the refreshed `gh` CLI session and keep the repo creation flow as a private empty remote plus pushed local `main`
+**Rationale:** `gh auth status` now confirms a valid logged-in `taylorparsons` session with `repo` scope, so the earlier blocker is resolved and the original low-friction publish plan is now executable.
+**Impact:** Proceed with `gh repo create`, then add `origin` if needed and push the existing local commit history.
