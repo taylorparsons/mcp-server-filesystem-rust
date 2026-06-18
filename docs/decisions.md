@@ -78,3 +78,12 @@
 **Decision:** Exclude ATHENA trace files from the vendored absolute-path audit and suppress regex-literal false positives in the vendored secret scanner
 **Rationale:** The repo keeps append-only request and progress logs that intentionally preserve user commands and local paths. Those traces are not runtime configuration. The secret scanner also matched its own regex patterns as database credentials, which is a tooling false positive rather than a real leak.
 **Impact:** Keep the audit focused on runtime source and user-facing files such as `README.md`, while allowing ATHENA traceability to stay intact.
+
+---
+
+## D-20260618-1421
+**Date:** 2026-06-18
+**Request:** CR-20260618-1421
+**Decision:** Write the report to `docs/reports/git-workflow-automation-report-20260618.md`
+**Rationale:** The user asked for a report, and this location keeps the artifact inside the repo, easy to review, and separate from append-only ATHENA logs.
+**Impact:** The report can summarize both the successful hardening work and the current remaining issues without changing runtime behavior.

@@ -10,8 +10,9 @@
 - Git workflow hardening completed: the repo now includes local security scripts in `scripts/security/`, a repo-specific `SECURITY.md`, `.pre-commit-config.yaml`, `.github/workflows/security.yml`, `CODEOWNERS`, and `.github/dependabot.yml`, and the repo-controlled audit checks pass. (Sources: CR-20260618-1342; D-20260618-1342, D-20260618-1343, D-20260618-1344)
 
 ## Active Feature
-- None.
+- Produce a durable report of the current Git workflow automation state, including current audit outputs, verified protections, and remaining follow-up items after the repo hardening pass. (Sources: CR-20260618-1421; D-20260618-1421)
 
 ## Verification
 - Repository bootstrap is complete: the local checkout tracks `origin/main`, the remote is private, and the remote URL is `https://github.com/taylorparsons/mcp-server-filesystem-rust`. (Sources: CR-20260618-1010, CR-20260618-1329; D-20260618-1011, D-20260618-1329)
 - Git workflow hardening is complete: the vendored quick audit passes with zero findings, the full audit has only manual follow-up recommendations for branch protection and GPG signing, the secret scan reports no secrets, and `cargo build --release` succeeds. (Sources: CR-20260618-1342; D-20260618-1343, D-20260618-1344)
+- The git-workflow report is complete when `docs/reports/git-workflow-automation-report-20260618.md` summarizes the current branch status, hardening assets added, latest audit results, and remaining issues. (Sources: CR-20260618-1421; D-20260618-1421)

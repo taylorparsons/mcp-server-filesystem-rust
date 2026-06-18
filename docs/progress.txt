@@ -1,13 +1,13 @@
-Session: 2026-06-18 13:42
+Session: 2026-06-18 14:21
 Agent: Codex CLI
 Model: GPT-5
 Skills: athena, git-workflow-automation
-Feature: 20260618-git-workflow-hardening
-Input: CR-20260618-1342
-Decisions: D-20260618-1342, D-20260618-1343, D-20260618-1344
-Spec: docs/specs/20260618-git-workflow-hardening/spec.md
-Tasks: docs/specs/20260618-git-workflow-hardening/tasks.md
-Goal: Apply repo-contained Git workflow and security hardening to this repository.
+Feature: 20260618-git-workflow-report
+Input: CR-20260618-1421
+Decisions: D-20260618-1421
+Spec: docs/specs/20260618-git-workflow-report/spec.md
+Tasks: docs/specs/20260618-git-workflow-report/tasks.md
+Goal: Produce a durable report of the repository's current git-workflow-automation state.
 
 DONE
 - [2026-02-24 00:00] Reusability review completed: single-purpose server, with portable MCP protocol plumbing identified. (Skills: athena)
@@ -27,6 +27,11 @@ NEXT
 - None.
 
 NOTES
+- Commands run: `git status --short --branch` -> `main` is ahead of `origin/main` by one local commit (`5ffead1`).
+- Commands run: `python3 scripts/security/audit_repository_security.py --quick --path /Volumes/T9/code/mcp-server-filesystem-rust` -> now reports critical and high findings because the vendored audit scans git history and its own script content, not just repo runtime files.
+- Commands run: `python3 scripts/security/audit_repository_security.py --path /Volumes/T9/code/mcp-server-filesystem-rust` -> current report inputs include git-history false positives and self-scanner false positives that should be documented as remaining issues.
+- Commands run: `python3 scripts/security/scan_for_secrets.py --all --path /Volumes/T9/code/mcp-server-filesystem-rust` -> no secrets detected in the current working tree scan.
+- Commands run: `cargo build --release` -> still passes.
 - Commands run: `python3 /Users/taylorparsons/.agents/skills/git-workflow-automation/scripts/audit_repository_security.py --quick --path /Volumes/T9/code/mcp-server-filesystem-rust` -> found one high issue (`README.md` absolute paths) and medium `.gitignore` gaps for `.env`, `__pycache__`, and `*.pyc`.
 - Commands run: `python3 /Users/taylorparsons/.agents/skills/git-workflow-automation/scripts/scan_for_secrets.py --path /Volumes/T9/code/mcp-server-filesystem-rust` -> no secrets detected.
 - Commands run: `cargo build --release` -> passed before hardening changes; current code still builds.
