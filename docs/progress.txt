@@ -3,8 +3,8 @@ Agent: Codex CLI
 Model: GPT-5
 Skills: athena, brainstorming, test-driven-development
 Feature: 20260622-security-workflow-signal
-Input: CR-20260622-1009, CR-20260622-1016
-Decisions: D-20260622-1009, D-20260622-1010, D-20260622-1016
+Input: CR-20260622-1009, CR-20260622-1016, CR-20260622-1212
+Decisions: D-20260622-1009, D-20260622-1010, D-20260622-1016, D-20260622-1212
 Spec: docs/specs/20260622-security-workflow-signal/spec.md
 Tasks: docs/specs/20260622-security-workflow-signal/tasks.md
 Goal: Remove security-workflow false positives and unsupported-job noise so `main` is green only for meaningful failures.
@@ -43,6 +43,9 @@ NOTES
 - Commands run: `gh run list --workflow security.yml --limit 10 --json ...` -> every recent `security.yml` run is failing, with current signal concentrated in `Repository Audit`, `CodeQL`, and `Dependency Review`.
 - Commands run: `gh run view 27959641039 --job ... --log-failed` -> latest scheduled run on 2026-06-22 fails `Repository Audit` on tool-self false positives and `CodeQL` because code scanning is not enabled for the private repo.
 - Commands run: `gh run view 27790274939 --job ... --log-failed` -> representative Dependabot PR run fails `Dependency Review` because the repository does not support the feature in its current GitHub security configuration.
+- Commands run: rerun inspection for run `27970887330` -> the pushed workflow now skips `CodeQL` and `Dependency Review` correctly, but `Repository Audit` still fails because `tests/test_security_workflow_signal.py` contains the committed `/Users/|/home/` detector literal.
+- Commands run: `python3 -m unittest tests.test_security_workflow_signal` -> now passes 6 tests after rewriting the committed regression test to compose the detector strings dynamically.
+- Commands run: `python3 scripts/security/audit_repository_security.py --quick --path .` -> passes again with zero findings after the test-file fix.
 - Commands run: `gh api repos/taylorparsons/mcp-server-filesystem-rust --jq '{private:.private, security_and_analysis:.security_and_analysis}'` -> repo is private and currently reports `security_and_analysis: null`.
 - Commands run: `python3 scripts/security/audit_repository_security.py --quick --path .` -> reproduces 6 critical and 1 high finding, all tied to git-history/tooling false positives rather than a positive working-tree secret scan.
 - Commands run: `python3 scripts/security/scan_for_secrets.py --all --path .` -> still reports `No secrets detected!`.
@@ -69,6 +72,8 @@ NOTES
 - Commands run: `python3 scripts/security/scan_for_secrets.py --all --path .` -> no secrets detected.
 - Commands run: `cargo build --release` -> passes after hardening changes.
 - Decisions: Apply the git workflow skill in a repo-contained way so hooks and CI continue to work without an external skill checkout, and tune the vendored scanners to avoid ATHENA-log and regex-literal false positives.
-- Risks / open questions: The pushed workflow should now skip unsupported GitHub security jobs instead of failing them, but I did not wait for a post-push Actions rerun in this turn; manual follow-up remains outside the repo for GitHub branch protection and optional local GPG commit signing.
+- Risks / open questions: The remaining blocker is one committed test-file false positive in `tests/test_security_workflow_signal.py`; manual follow-up remains outside the repo for GitHub branch protection and optional local GPG commit signing.
+- Risks / open questions: After publish, the only remaining remote uncertainty is the rerun result of `security.yml`; manual follow-up remains outside the repo for GitHub branch protection and optional local GPG commit signing.
 
 - [2026-06-22 10:16] T-005 completed: re-verified the completed signal-hardening change in this publish turn, committed directly on `main`, and pushed `origin/main`. (Skills: athena, verification-before-completion, github)
+- [2026-06-22 12:12] T-006 completed: removed the remaining test-file absolute-path false positive and re-verified the local audit/test signal before republishing. (Skills: athena, test-driven-development, verification-before-completion, github)

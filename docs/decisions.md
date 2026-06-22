@@ -123,3 +123,12 @@
 **Decision:** Commit and push the verified workflow-signal hardening changes directly on `main`
 **Rationale:** The user explicitly asked to merge to `main` and push to the remote, and the local checkout is already on `main` with only the scoped changes from feature `20260622-security-workflow-signal`.
 **Impact:** Run a fresh verification pass in this publish turn, then stage the full scoped worktree, create one commit on `main`, and push `origin/main`.
+
+---
+
+## D-20260622-1212
+**Date:** 2026-06-22
+**Request:** CR-20260622-1212
+**Decision:** Keep the audit behavior strict and instead rewrite the regression test fixture so it no longer embeds the absolute-path detector literals directly in committed source
+**Rationale:** The remaining failure is in test source, not production behavior. Broadening the audit allowlist to skip test files would weaken the signal more than necessary.
+**Impact:** Add a regression check for the test source itself, then compose the detector strings dynamically inside the test fixture so the test still exercises the audit logic without tripping the real audit.

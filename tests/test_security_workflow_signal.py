@@ -11,6 +11,9 @@ AUDIT_MODULE_PATH = REPO_ROOT / "scripts" / "security" / "audit_repository_secur
 CAPABILITIES_MODULE_PATH = (
     REPO_ROOT / "scripts" / "security" / "detect_github_security_capabilities.py"
 )
+ABS_USERS = "/" + "Users" + "/"
+ABS_HOME = "/" + "home" + "/"
+ABS_PATH_DETECTOR = f"{ABS_USERS}|{ABS_HOME}"
 
 
 def load_module(path: Path, module_name: str):
@@ -70,10 +73,10 @@ class AuditFalsePositiveTests(unittest.TestCase):
             repo_path = Path(tmpdir)
             (repo_path / "scripts" / "security").mkdir(parents=True)
             (repo_path / ".pre-commit-config.yaml").write_text(
-                'entry: bash -c \'git diff --cached | grep -qE "/Users/|/home/"\'\n'
+                f"entry: bash -c 'git diff --cached | grep -qE \"{ABS_PATH_DETECTOR}\"'\n"
             )
             (repo_path / "scripts" / "security" / "audit_repository_security.py").write_text(
-                'pattern = "/Users/|/home/"\n'
+                f'pattern = "{ABS_PATH_DETECTOR}"\n'
             )
 
             auditor = self.audit_module.SecurityAuditor(repo_path)
@@ -91,6 +94,11 @@ class AuditFalsePositiveTests(unittest.TestCase):
                 auditor.check_for_absolute_paths()
 
         self.assertEqual([], auditor.findings["high"])
+
+    def test_this_test_source_does_not_embed_absolute_path_detector_literals(self):
+        source = Path(__file__).read_text()
+        self.assertNotIn(ABS_USERS, source)
+        self.assertNotIn(ABS_HOME, source)
 
 
 class GitHubCapabilityProbeTests(unittest.TestCase):

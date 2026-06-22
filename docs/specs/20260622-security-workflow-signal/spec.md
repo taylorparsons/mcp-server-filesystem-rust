@@ -2,8 +2,8 @@
 
 Status: Done
 Created: 2026-06-22 10:09 PDT
-Inputs: CR-20260622-1009
-Decisions: D-20260622-1009, D-20260622-1010
+Inputs: CR-20260622-1009, CR-20260622-1212
+Decisions: D-20260622-1009, D-20260622-1010, D-20260622-1212
 
 ## Summary
 - Repair the security workflow so the vendored repository audit distinguishes real repo findings from tool self-reference, and so GitHub capability-dependent jobs only run when the repository actually supports them.
@@ -17,6 +17,7 @@ Narrative:
 Acceptance scenarios:
 1. Given the vendored audit tooling files and hook config are tracked in the repo, when the quick repository audit runs, then it does not flag those detector files just because they contain regex literals or intentional absolute-path match patterns. (Verifies: FR-001, FR-002)
 2. Given the repo still contains no live working-tree secrets, when the workflow reaches the secret-scan step, then `scan_for_secrets.py --all --path .` still runs and reports no secrets. (Verifies: FR-001, FR-002)
+3. Given the regression tests for audit false positives live in this repository, when the quick repository audit runs in CI, then those tests do not themselves contain the committed absolute-path detector literals that trigger a false positive. (Verifies: FR-002)
 
 ### US2: Capability-aware workflow gating (Priority: P1)
 Narrative:

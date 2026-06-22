@@ -69,3 +69,11 @@
 **Source:** User (Taylor Parsons)
 **Verbatim:** "merge to main and push to remote"
 **Context:** Publish the completed security workflow signal-hardening work now. The local checkout is already on `main`, so the requested action is to commit the current scoped worktree and push `main` to `origin`.
+
+---
+
+## CR-20260622-1212
+**Date:** 2026-06-22
+**Source:** User (Taylor Parsons)
+**Verbatim:** "yes fix it"
+**Context:** Follow up on the rerun of `security.yml`, which now only fails because the committed regression test file contains the literal absolute-path detector strings and triggers the repo audit.
