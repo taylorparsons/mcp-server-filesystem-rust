@@ -96,3 +96,30 @@
 **Decision:** Document client setup in the README with one section covering Claude Code, Codex, and GitHub Copilot
 **Rationale:** These instructions belong in the primary entrypoint doc because they are part of basic adoption, and a single section keeps the examples easy to compare.
 **Impact:** Add portable configuration examples with placeholders instead of machine-specific paths.
+
+---
+
+## D-20260622-1009
+**Date:** 2026-06-22
+**Request:** CR-20260622-1009
+**Decision:** Track this repair work as follow-up feature `20260622-security-workflow-signal`
+**Rationale:** The original hardening feature established the repo-local security baseline, but the current failures are a new signal-quality problem: false positives in the vendored audit plus unsupported GitHub security jobs running unconditionally.
+**Impact:** Create a dedicated spec/tasks trail for audit false-positive suppression, GitHub capability detection, and workflow gating.
+
+---
+
+## D-20260622-1010
+**Date:** 2026-06-22
+**Request:** CR-20260622-1009
+**Decision:** Gate CodeQL and dependency review via a repo-local capability probe instead of static workflow enablement
+**Rationale:** Support for CodeQL and dependency review depends on mutable GitHub repository settings. A capability probe lets the workflow skip unsupported jobs cleanly while still running meaningful local checks such as the repo audit, secret scan, and Rust build.
+**Impact:** Add a small repo-local script that derives capability flags from GitHub repository metadata, then use those outputs to conditionally run workflow jobs.
+
+---
+
+## D-20260622-1016
+**Date:** 2026-06-22
+**Request:** CR-20260622-1016
+**Decision:** Commit and push the verified workflow-signal hardening changes directly on `main`
+**Rationale:** The user explicitly asked to merge to `main` and push to the remote, and the local checkout is already on `main` with only the scoped changes from feature `20260622-security-workflow-signal`.
+**Impact:** Run a fresh verification pass in this publish turn, then stage the full scoped worktree, create one commit on `main`, and push `origin/main`.

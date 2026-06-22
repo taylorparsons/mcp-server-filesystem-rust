@@ -1,13 +1,13 @@
-Session: 2026-06-18 14:27
+Session: 2026-06-22 10:09
 Agent: Codex CLI
 Model: GPT-5
-Skills: athena, markdown-authoring
-Feature: 20260618-agent-client-usage-docs
-Input: CR-20260618-1427
-Decisions: D-20260618-1427
-Spec: docs/specs/20260618-agent-client-usage-docs/spec.md
-Tasks: docs/specs/20260618-agent-client-usage-docs/tasks.md
-Goal: Add clear README instructions for using this MCP server with Claude Code, Codex, and GitHub Copilot.
+Skills: athena, brainstorming, test-driven-development
+Feature: 20260622-security-workflow-signal
+Input: CR-20260622-1009, CR-20260622-1016
+Decisions: D-20260622-1009, D-20260622-1010, D-20260622-1016
+Spec: docs/specs/20260622-security-workflow-signal/spec.md
+Tasks: docs/specs/20260622-security-workflow-signal/tasks.md
+Goal: Remove security-workflow false positives and unsupported-job noise so `main` is green only for meaningful failures.
 
 DONE
 - [2026-02-24 00:00] Reusability review completed: single-purpose server, with portable MCP protocol plumbing identified. (Skills: athena)
@@ -20,14 +20,29 @@ DONE
 - [2026-06-18 13:42] T-002 completed: added repo-contained security tooling and policy files adapted for this Rust project. (Skills: athena, git-workflow-automation)
 - [2026-06-18 13:42] T-003 completed: removed or suppressed current audit false positives and re-verified with the vendored audit, secret scan, and Rust build. (Skills: athena, git-workflow-automation)
 - [2026-06-18 14:27] T-001 completed: added portable README setup instructions for Claude Code, Codex, and GitHub Copilot. (Skills: athena, markdown-authoring)
+- [2026-06-22 10:13] T-001 completed: captured the follow-up signal-hardening scope, corrected PRD state, and added failing tests for audit false positives plus GitHub capability detection. (Skills: athena, test-driven-development)
+- [2026-06-22 10:13] T-002 completed: updated the vendored audit to ignore tool-self history hits, detector-rule path files, and the local scanner filename while preserving meaningful repo checks. (Skills: athena, test-driven-development)
+- [2026-06-22 10:13] T-003 completed: added `scripts/security/detect_github_security_capabilities.py` and gated `CodeQL` plus `Dependency Review` in `.github/workflows/security.yml`. (Skills: athena, test-driven-development)
+- [2026-06-22 10:13] T-004 completed: re-ran targeted tests, quick/full audit, secret scan, and `cargo build --locked --release`, then reconciled the ATHENA docs. (Skills: athena)
 
 IN PROGRESS
-- None.
+- T-005: Re-verify the completed signal-hardening change in this publish turn, then commit directly on `main` and push `origin/main`. (Skills: athena, verification-before-completion, github) (Implements: FR-005)
 
 NEXT
 - None.
 
 NOTES
+- Commands run: `python3 -m unittest tests.test_security_workflow_signal` -> initial red run failed on three audit false-positive cases and the missing capability-probe module; final run passes all 5 tests.
+- Commands run: `python3 scripts/security/audit_repository_security.py --quick --path .` -> now passes with zero findings.
+- Commands run: `python3 scripts/security/audit_repository_security.py --path .` -> now reports only one medium follow-up (branch protection) and one low follow-up (local GPG signing).
+- Commands run: `python3 scripts/security/detect_github_security_capabilities.py --repository taylorparsons/mcp-server-filesystem-rust` without `GITHUB_TOKEN` -> safely reports `codeql_enabled=false` and `dependency_review_enabled=false`.
+- Commands run: `cargo build --locked --release` -> passes after the workflow and audit-script changes.
+- Commands run: `gh run list --workflow security.yml --limit 10 --json ...` -> every recent `security.yml` run is failing, with current signal concentrated in `Repository Audit`, `CodeQL`, and `Dependency Review`.
+- Commands run: `gh run view 27959641039 --job ... --log-failed` -> latest scheduled run on 2026-06-22 fails `Repository Audit` on tool-self false positives and `CodeQL` because code scanning is not enabled for the private repo.
+- Commands run: `gh run view 27790274939 --job ... --log-failed` -> representative Dependabot PR run fails `Dependency Review` because the repository does not support the feature in its current GitHub security configuration.
+- Commands run: `gh api repos/taylorparsons/mcp-server-filesystem-rust --jq '{private:.private, security_and_analysis:.security_and_analysis}'` -> repo is private and currently reports `security_and_analysis: null`.
+- Commands run: `python3 scripts/security/audit_repository_security.py --quick --path .` -> reproduces 6 critical and 1 high finding, all tied to git-history/tooling false positives rather than a positive working-tree secret scan.
+- Commands run: `python3 scripts/security/scan_for_secrets.py --all --path .` -> still reports `No secrets detected!`.
 - Commands run: official docs lookup -> confirmed current patterns are Claude Code project `.mcp.json`, Codex `config.toml` or `codex mcp add`, and GitHub Copilot `copilot mcp add` or `/mcp add`.
 - Commands run: README review -> verified the new AI client section uses placeholder paths instead of machine-specific local paths.
 - Commands run: `git status --short --branch` -> `main` is ahead of `origin/main` by one local commit (`5ffead1`).
@@ -51,4 +66,4 @@ NOTES
 - Commands run: `python3 scripts/security/scan_for_secrets.py --all --path .` -> no secrets detected.
 - Commands run: `cargo build --release` -> passes after hardening changes.
 - Decisions: Apply the git workflow skill in a repo-contained way so hooks and CI continue to work without an external skill checkout, and tune the vendored scanners to avoid ATHENA-log and regex-literal false positives.
-- Risks / open questions: Manual follow-up remains outside the repo for GitHub branch protection and optional local GPG commit signing.
+- Risks / open questions: Live GitHub Actions verification is still pending until these changes are pushed; manual follow-up remains outside the repo for GitHub branch protection and optional local GPG commit signing.

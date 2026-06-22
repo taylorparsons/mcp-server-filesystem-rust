@@ -53,3 +53,19 @@
 **Source:** User (Taylor Parsons)
 **Verbatim:** "can you add instructions for how people can use with claude, codex and copilot?"
 **Context:** Add end-user documentation showing how to configure this stdio MCP server in Claude Code, Codex, and GitHub Copilot using current official client patterns.
+
+---
+
+## CR-20260622-1009
+**Date:** 2026-06-22
+**Source:** User (Taylor Parsons)
+**Verbatim:** "fix the audit false positives, gate CodeQL/dependency-review on repo capabilities, and leave main green only for meaningful failures"
+**Context:** Follow up on recent `security.yml` workflow reviews showing that the vendored repository audit reports tool-self false positives and that CodeQL and dependency review fail when the private repository does not have the required GitHub security features enabled.
+
+---
+
+## CR-20260622-1016
+**Date:** 2026-06-22
+**Source:** User (Taylor Parsons)
+**Verbatim:** "merge to main and push to remote"
+**Context:** Publish the completed security workflow signal-hardening work now. The local checkout is already on `main`, so the requested action is to commit the current scoped worktree and push `main` to `origin`.

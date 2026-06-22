@@ -27,6 +27,18 @@ class SecurityAuditor:
         "docs/progress.txt",
         "docs/specs/",
     ]
+    ABSOLUTE_PATH_ALLOWLIST = {
+        ".pre-commit-config.yaml",
+        "scripts/security/audit_repository_security.py",
+    }
+    SENSITIVE_FILE_ALLOWLIST = {
+        "scripts/security/scan_for_secrets.py",
+    }
+    HISTORY_EXCLUDE_PATHS = [
+        ":(exclude)docs/**",
+        ":(exclude)scripts/security/**",
+        ":(exclude).pre-commit-config.yaml",
+    ]
 
     def __init__(self, repo_path: Path = Path(".")):
         self.repo_path = repo_path
@@ -102,7 +114,17 @@ class SecurityAuditor:
         try:
             # Search git history for patterns
             for pattern, desc in patterns:
-                cmd = ["git", "log", "-S", pattern, "--all", "--oneline"]
+                cmd = [
+                    "git",
+                    "log",
+                    "-G",
+                    pattern,
+                    "--all",
+                    "--oneline",
+                    "--",
+                    ".",
+                    *self.HISTORY_EXCLUDE_PATHS,
+                ]
                 result = subprocess.run(cmd, capture_output=True, text=True,
                                       cwd=self.repo_path)
 
@@ -138,6 +160,8 @@ class SecurityAuditor:
                 if not file:
                     continue
                 if any(file.startswith(pattern) for pattern in self.ABSOLUTE_PATH_SKIP_PATTERNS):
+                    continue
+                if file in self.ABSOLUTE_PATH_ALLOWLIST:
                     continue
                 file_path = self.repo_path / file
                 if file_path.suffix in ['.pyc', '.so', '.dll', '.exe']:
@@ -223,6 +247,8 @@ class SecurityAuditor:
             tracked_files = result.stdout.strip().split('\n')
 
             for file in tracked_files:
+                if file in self.SENSITIVE_FILE_ALLOWLIST:
+                    continue
                 for pattern, desc in sensitive_patterns:
                     if pattern in file.lower():
                         self.add_finding("critical",
