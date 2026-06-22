@@ -26,13 +26,16 @@ DONE
 - [2026-06-22 10:13] T-004 completed: re-ran targeted tests, quick/full audit, secret scan, and `cargo build --locked --release`, then reconciled the ATHENA docs. (Skills: athena)
 
 IN PROGRESS
-- T-005: Re-verify the completed signal-hardening change in this publish turn, then commit directly on `main` and push `origin/main`. (Skills: athena, verification-before-completion, github) (Implements: FR-005)
+- None.
 
 NEXT
 - None.
 
 NOTES
 - Commands run: `python3 -m unittest tests.test_security_workflow_signal` -> initial red run failed on three audit false-positive cases and the missing capability-probe module; final run passes all 5 tests.
+- Commands run: `git add -A` -> staged the scoped workflow-signal changes for publish on `main`.
+- Commands run: `git commit -m "fix security workflow signal gating"` -> created commit `1162caa` on `main`.
+- Commands run: `git push origin main` -> pushed `1162caa` to `origin/main`.
 - Commands run: `python3 scripts/security/audit_repository_security.py --quick --path .` -> now passes with zero findings.
 - Commands run: `python3 scripts/security/audit_repository_security.py --path .` -> now reports only one medium follow-up (branch protection) and one low follow-up (local GPG signing).
 - Commands run: `python3 scripts/security/detect_github_security_capabilities.py --repository taylorparsons/mcp-server-filesystem-rust` without `GITHUB_TOKEN` -> safely reports `codeql_enabled=false` and `dependency_review_enabled=false`.
@@ -66,4 +69,6 @@ NOTES
 - Commands run: `python3 scripts/security/scan_for_secrets.py --all --path .` -> no secrets detected.
 - Commands run: `cargo build --release` -> passes after hardening changes.
 - Decisions: Apply the git workflow skill in a repo-contained way so hooks and CI continue to work without an external skill checkout, and tune the vendored scanners to avoid ATHENA-log and regex-literal false positives.
-- Risks / open questions: Live GitHub Actions verification is still pending until these changes are pushed; manual follow-up remains outside the repo for GitHub branch protection and optional local GPG commit signing.
+- Risks / open questions: The pushed workflow should now skip unsupported GitHub security jobs instead of failing them, but I did not wait for a post-push Actions rerun in this turn; manual follow-up remains outside the repo for GitHub branch protection and optional local GPG commit signing.
+
+- [2026-06-22 10:16] T-005 completed: re-verified the completed signal-hardening change in this publish turn, committed directly on `main`, and pushed `origin/main`. (Skills: athena, verification-before-completion, github)
