@@ -1,0 +1,6 @@
+.DS_Store
+target/
+.env
+__pycache__/
+*.pyc
+.pre-commit-cache/

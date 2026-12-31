@@ -1,0 +1,20 @@
+[package]
+name = "mcp-server-filesystem-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Rust MCP filesystem server with allowed-root enforcement"
+license = "MIT"
+
+[dependencies]
+base64 = "=0.22.1"
+cap-fs-ext = "=4.0.3"
+cap-std = "=4.0.3"
+mime_guess = "=2.0.5"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.158"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "=1.1.6", features = ["fs"] }
+
+[dev-dependencies]
+tempfile = "=3.27.0"
